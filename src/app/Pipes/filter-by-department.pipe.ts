@@ -1,0 +1,20 @@
+import { Pipe, PipeTransform } from '@angular/core';
+import { Employee } from '../interface/employee';
+
+@Pipe({
+  name: 'filterByDepartment',
+  standalone: true
+})
+export class FilterByDepartmentPipe implements PipeTransform {
+
+transform(employees: Employee[], department: string): Employee[] {
+
+  if (!department || department.toLowerCase() === 'all') {
+    return employees;
+  }
+
+  return employees.filter(employee =>
+    employee.department.toLowerCase().includes(department.toLowerCase())
+  );
+}
+}

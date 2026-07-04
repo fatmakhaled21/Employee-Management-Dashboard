@@ -1,0 +1,193 @@
+<section class="container my-5 animate-fade-in-up">
+  
+  <!-- Back navigation button -->
+  <div class="mb-4 d-flex justify-content-start">
+    <a href="/employess-list" class="btn btn-secondary d-inline-flex align-items-center gap-2">
+      <i class="bi bi-arrow-left"></i>
+      <span>Back to Directory</span>
+    </a>
+  </div>
+
+  <div class="form-card-wrapper mx-auto">
+    <div class="glass-panel rounded-4 p-4 p-md-5 shadow-lg border-0">
+      
+      <div class="mb-4 text-center">
+        <div class="form-title-icon-wrapper mx-auto mb-3">
+          <i class="bi bi-person-plus-fill"></i>
+        </div>
+        <h2 class="h3 text-white mb-2">Register Employee</h2>
+        <p class="text-secondary mb-0">Create a new employee profile in the organizational directory.</p>
+      </div>
+
+      <form [formGroup]="EmployeeForm" (ngSubmit)="AddEmployee()">
+        
+        <div class="row g-4">
+          
+          <!-- Name Input -->
+          <div class="col-md-6">
+            <div class="form-group position-relative">
+              <label for="name" class="form-label text-secondary font-weight-semibold">Full Name</label>
+              <div class="input-icon-wrapper position-relative">
+                <i class="bi bi-person position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"></i>
+                <input class="form-control ps-5" type="text" id="name" formControlName="name" placeholder="John Doe">
+              </div>
+              
+              <!-- Validation Errors -->
+              <div class="alert-box-validation text-danger mt-2 fs-7"
+                *ngIf="(EmployeeForm.get('name')?.touched || EmployeeForm.get('name')?.value.length > 0) && EmployeeForm.get('name')?.errors">
+                <div class="d-flex align-items-center gap-1.5" *ngIf="EmployeeForm.get('name')?.getError('required')">
+                  <i class="bi bi-exclamation-circle-fill"></i>
+                  <span>Name is required.</span>
+                </div>
+                <!-- Preserving the original logic / structure -->
+                <p *ngIf="EmployeeForm.get('name')?.getError('minlength') || EmployeeForm.get('name')?.getError('maxlength')"></p>
+                <div class="d-flex align-items-center gap-1.5" *ngIf="EmployeeForm.get('name')?.getError('pattern')">
+                  <i class="bi bi-exclamation-circle-fill"></i>
+                  <span>Name must contain letters only.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Email Input -->
+          <div class="col-md-6">
+            <div class="form-group position-relative">
+              <label for="email" class="form-label text-secondary font-weight-semibold">Email Address</label>
+              <div class="input-icon-wrapper position-relative">
+                <i class="bi bi-envelope position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"></i>
+                <input #inputEmail class="form-control ps-5" type="email" id="email" formControlName="email" placeholder="john.doe@company.com">
+              </div>
+              
+              <!-- Validation Errors -->
+              <div class="alert-box-validation text-danger mt-2 fs-7"
+                *ngIf="(EmployeeForm.get('email')?.touched || EmployeeForm.get('email')?.value.length > 0) && EmployeeForm.get('email')?.errors">
+                <div class="d-flex align-items-center gap-1.5" *ngIf="EmployeeForm.get('email')?.getError('required')">
+                  <i class="bi bi-exclamation-circle-fill"></i>
+                  <span>Email is required.</span>
+                </div>
+                <div class="d-flex align-items-center gap-1.5" *ngIf="EmployeeForm.get('email')?.getError('email')">
+                  <i class="bi bi-exclamation-circle-fill"></i>
+                  <span>Please enter a valid email address.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Phone Input -->
+          <div class="col-md-6">
+            <div class="form-group position-relative">
+              <label for="phone" class="form-label text-secondary font-weight-semibold">Phone Number</label>
+              <div class="input-icon-wrapper position-relative">
+                <i class="bi bi-telephone position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"></i>
+                <input class="form-control ps-5" type="tel" id="phone" formControlName="phone" placeholder="01XXXXXXXXX">
+              </div>
+              
+              <!-- Validation Errors -->
+              <div class="alert-box-validation text-danger mt-2 fs-7"
+                *ngIf="(EmployeeForm.get('phone')?.touched || EmployeeForm.get('phone')?.value.length > 0) && EmployeeForm.get('phone')?.errors">
+                <div class="d-flex align-items-center gap-1.5" *ngIf="EmployeeForm.get('phone')?.getError('required')">
+                  <i class="bi bi-exclamation-circle-fill"></i>
+                  <span>Phone is required.</span>
+                </div>
+                <div class="d-flex align-items-center gap-1.5" *ngIf="EmployeeForm.get('phone')?.getError('pattern')">
+                  <i class="bi bi-exclamation-circle-fill"></i>
+                  <span>Please enter a valid Egyptian phone number (e.g. 01012345678).</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Department Input -->
+          <div class="col-md-6">
+            <div class="form-group position-relative">
+              <label for="department" class="form-label text-secondary font-weight-semibold">Department</label>
+              <div class="input-icon-wrapper position-relative">
+                <i class="bi bi-briefcase position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"></i>
+                <input class="form-control ps-5" type="text" id="department" formControlName="department" placeholder="e.g. Engineering">
+              </div>
+              
+              <!-- Validation Errors -->
+              <div class="alert-box-validation text-danger mt-2 fs-7"
+                *ngIf="(EmployeeForm.get('department')?.touched) && EmployeeForm.get('department')?.errors">
+                <div class="d-flex align-items-center gap-1.5" *ngIf="EmployeeForm.get('department')?.getError('required')">
+                  <i class="bi bi-exclamation-circle-fill"></i>
+                  <span>Department is required.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Salary Input -->
+          <div class="col-md-6">
+            <div class="form-group position-relative">
+              <label for="salary" class="form-label text-secondary font-weight-semibold">Monthly Salary</label>
+              <div class="input-icon-wrapper position-relative">
+                <i class="bi bi-cash-stack position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"></i>
+                <input class="form-control ps-5" type="text" id="salary" formControlName="salary" placeholder="e.g. 5000">
+              </div>
+              
+              <!-- Validation Errors -->
+              <div class="alert-box-validation text-danger mt-2 fs-7"
+                *ngIf="(EmployeeForm.get('salary')?.touched || EmployeeForm.get('salary')?.value.length > 0) && EmployeeForm.get('salary')?.errors">
+                <div class="d-flex align-items-center gap-1.5" *ngIf="EmployeeForm.get('salary')?.getError('required')">
+                  <i class="bi bi-exclamation-circle-fill"></i>
+                  <span>Salary is required.</span>
+                </div>
+                <div class="d-flex align-items-center gap-1.5" *ngIf="EmployeeForm.get('salary')?.getError('min')">
+                  <i class="bi bi-exclamation-circle-fill"></i>
+                  <span>Salary must be greater than or equal to 0.</span>
+                </div>
+                <div class="d-flex align-items-center gap-1.5" *ngIf="EmployeeForm.get('salary')?.getError('pattern')">
+                  <i class="bi bi-exclamation-circle-fill"></i>
+                  <span>Salary must contain numbers only.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hire Date Input -->
+          <div class="col-md-6">
+            <div class="form-group position-relative">
+              <label for="hireDate" class="form-label text-secondary font-weight-semibold">Hire Date</label>
+              <div class="input-icon-wrapper position-relative">
+                <i class="bi bi-calendar3 position-absolute top-50 start-0 translate-middle-y ms-3 text-muted" style="z-index: 10;"></i>
+                <input class="form-control ps-5" type="date" id="hireDate" formControlName="hireDate">
+              </div>
+              
+              <!-- Validation Errors -->
+              <div class="alert-box-validation text-danger mt-2 fs-7"
+                *ngIf="(EmployeeForm.get('hireDate')?.touched || EmployeeForm.get('hireDate')?.value.length > 0) && EmployeeForm.get('hireDate')?.errors">
+                <div class="d-flex align-items-center gap-1.5" *ngIf="EmployeeForm.get('hireDate')?.getError('required')">
+                  <i class="bi bi-exclamation-circle-fill"></i>
+                  <span>Hire Date is required.</span>
+                </div>
+                <div class="d-flex align-items-center gap-1.5" *ngIf="EmployeeForm.get('hireDate')?.getError('pattern')">
+                  <i class="bi bi-exclamation-circle-fill"></i>
+                  <span>Please enter a valid Hire Date.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Submit Button & Server Errors -->
+        <div class="mt-5 text-center">
+          <button type="submit" class="btn-main w-100 py-3 d-flex justify-content-center align-items-center gap-2">
+            <!-- Retained spinner structure exactly -->
+            <i *ngIf="isLoading" class="fas fa-spin fa-spinner"></i>
+            <span *ngIf="isLoading" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+            <span>Register Profile</span>
+          </button>
+          
+          <div class="alert alert-danger mt-3 py-2 px-3 rounded-3" *ngIf="errorMessages">
+            <i class="bi bi-exclamation-octagon-fill me-1"></i>
+            <span>{{ errorMessages }}</span>
+          </div>
+        </div>
+
+      </form>
+      
+    </div>
+  </div>
+</section>

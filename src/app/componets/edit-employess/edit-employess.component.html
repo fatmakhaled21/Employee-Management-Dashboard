@@ -1,0 +1,109 @@
+<section class="container my-5 animate-fade-in-up">
+  
+  <!-- Back navigation button -->
+  <div class="mb-4 d-flex justify-content-start">
+    <button class="btn btn-secondary d-inline-flex align-items-center gap-2" [routerLink]="['/employess-details', idemployee]">
+      <i class="bi bi-arrow-left"></i>
+      <span>Back to Profile</span>
+    </button>
+  </div>
+
+  <div class="form-card-wrapper mx-auto">
+    <div class="glass-panel rounded-4 p-4 p-md-5 shadow-lg border-0">
+      
+      <div class="mb-4 text-center">
+        <div class="form-title-icon-wrapper mx-auto mb-3">
+          <i class="bi bi-pencil-square"></i>
+        </div>
+        <h2 class="h3 text-white mb-2">Edit Employee Profile</h2>
+        <p class="text-secondary mb-0">Update information and directory details for this staff member.</p>
+      </div>
+
+      <form [formGroup]="EmployeeForm" (ngSubmit)="updateEmployee()">
+        
+        <div class="row g-4">
+          
+          <!-- Name Input -->
+          <div class="col-md-6">
+            <div class="form-group position-relative">
+              <label class="form-label text-secondary font-weight-semibold">Full Name</label>
+              <div class="input-icon-wrapper position-relative">
+                <i class="bi bi-person position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"></i>
+                <input class="form-control ps-5" formControlName="name" placeholder="John Doe">
+              </div>
+            </div>
+          </div>
+
+          <!-- Email Input -->
+          <div class="col-md-6">
+            <div class="form-group position-relative">
+              <label class="form-label text-secondary font-weight-semibold">Email Address</label>
+              <div class="input-icon-wrapper position-relative">
+                <i class="bi bi-envelope position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"></i>
+                <input class="form-control ps-5" type="email" formControlName="email" placeholder="john.doe@company.com">
+              </div>
+            </div>
+          </div>
+
+          <!-- Phone Input -->
+          <div class="col-md-6">
+            <div class="form-group position-relative">
+              <label class="form-label text-secondary font-weight-semibold">Phone Number</label>
+              <div class="input-icon-wrapper position-relative">
+                <i class="bi bi-telephone position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"></i>
+                <input class="form-control ps-5" formControlName="phone" placeholder="01XXXXXXXXX">
+              </div>
+            </div>
+          </div>
+
+          <!-- Department Input -->
+          <div class="col-md-6">
+            <div class="form-group position-relative">
+              <label class="form-label text-secondary font-weight-semibold">Department</label>
+              <div class="input-icon-wrapper position-relative">
+                <i class="bi bi-briefcase position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"></i>
+                <input class="form-control ps-5" formControlName="department" placeholder="e.g. Engineering">
+              </div>
+            </div>
+          </div>
+
+          <!-- Salary Input -->
+          <div class="col-md-6">
+            <div class="form-group position-relative">
+              <label class="form-label text-secondary font-weight-semibold">Monthly Salary</label>
+              <div class="input-icon-wrapper position-relative">
+                <i class="bi bi-cash-stack position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"></i>
+                <input class="form-control ps-5" formControlName="salary" placeholder="e.g. 5000">
+              </div>
+            </div>
+          </div>
+
+          <!-- Hire Date Input -->
+          <div class="col-md-6">
+            <div class="form-group position-relative">
+              <label class="form-label text-secondary font-weight-semibold">Hire Date</label>
+              <div class="input-icon-wrapper position-relative">
+                <i class="bi bi-calendar3 position-absolute top-50 start-0 translate-middle-y ms-3 text-muted" style="z-index: 10;"></i>
+                <input class="form-control ps-5" type="date" formControlName="hireDate">
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Submit & Cancel Buttons -->
+        <div class="mt-5 d-flex justify-content-end gap-3">
+          <button type="button" class="btn btn-secondary px-4 py-2.5" [routerLink]="['/employess-details', idemployee]">
+            Cancel
+          </button>
+          
+          <button type="submit" class="btn-main px-4 py-2.5">
+            <i class="bi bi-check-lg me-1"></i> Save Changes
+          </button>
+        </div>
+
+      </form>
+      
+    </div>
+  </div>
+</section>
