@@ -11,7 +11,7 @@ import { HttpClientModule } from '@angular/common/http';
 
 export const routes: Routes = [
 
-    //{ path: '', component: DashboardComponent },
+    { path: '', redirectTo: 'employess-list', pathMatch: 'full' },
     { path: 'employess-list', component: EmployessListComponent },
     { path: 'employess-details/:id', component:EmployessDetailsComponent},
     { path: 'add-employess', component:AddEmployessComponent},

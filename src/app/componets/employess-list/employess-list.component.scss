@@ -28,12 +28,13 @@
   }
 }
 
+
 .directory-row {
   transition: background-color 0.25s ease, transform 0.25s ease;
 
   &:hover {
     background-color: rgba(255, 255, 255, 0.025);
-    
+
     .btn-action {
       background: var(--primary-color);
       color: #fff;
@@ -46,7 +47,29 @@
     }
   }
 }
+/* Control panel must allow dropdowns to overflow and sit above the table */
+.control-panel-wrapper {
+  overflow: visible !important;
+  position: relative;
+  z-index: 100;
+}
 
+/* Table card must sit below the control panel dropdown */
+.table-card-wrapper {
+  position: relative;
+  z-index: 1;
+}
+
+.filter-dropdown {
+  position: relative;
+  z-index: 9999;
+}
+
+.filter-dropdown .dropdown-menu {
+  z-index: 99999 !important;
+  max-height: 250px;
+  overflow-y: auto;
+}
 /* Avatar Layout */
 .avatar-container {
   display: inline-block;

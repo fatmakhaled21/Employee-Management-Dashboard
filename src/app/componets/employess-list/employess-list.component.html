@@ -1,5 +1,5 @@
 <section class="container-fluid px-md-5 my-5 animate-fade-in-up">
-  
+
   <!-- Header / Summary Section -->
   <div class="row mb-5 align-items-center">
     <div class="col-lg-6 mb-3 mb-lg-0">
@@ -15,9 +15,9 @@
   </div>
 
   <!-- Search & Filter Control Panel Card -->
-  <div class="glass-panel rounded-4 p-4 mb-5">
+  <div class="glass-panel rounded-4 p-4 mb-5 control-panel-wrapper">
     <div class="row g-3 align-items-center">
-      
+
       <!-- Search Input -->
       <div class="col-md-5">
         <div class="search-input-wrapper position-relative">
@@ -27,33 +27,28 @@
       </div>
 
       <!-- Department Filter Dropdown -->
-      <div class="col-md-4 col-sm-6">
-        <div class="dropdown w-100">
-          <button class="btn btn-secondary w-100 dropdown-toggle d-flex justify-content-between align-items-center px-3" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-              <span class="d-flex align-items-center gap-2 text-truncate text-capitalize">
+      <div class="col-md-4 col-sm-6 filter-dropdown">
+        <li class="nav-item dropdown list-unstyled">
+          <a class="nav-link dropdown-toggle btn btn-secondary w-100 d-flex justify-content-between align-items-center px-3" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <span class="d-flex align-items-center gap-2 text-truncate text-capitalize text-white">
               <i class="bi bi-filter-circle text-primary fs-5"></i>
-              <span>Filter: {{ (departmentfliter && departmentfliter !== 'all') ? departmentfliter : 'All Departments' }}</span>
+              <span>Filter Department: {{ (departmentfliter && departmentfliter !== 'all') ? departmentfliter : 'All' }}</span>
             </span>
-          </button>
-          
+          </a>
+
           <ul class="dropdown-menu w-100 shadow-lg">
-            <!-- All option -->
             <li>
-              <a class="dropdown-item d-flex align-items-center justify-content-between cursor-pointer" (click)="departmentfliter='all'">
-                <span>All Departments</span>
-                <i [class.d-none]="departmentfliter && departmentfliter !== 'all'" class="bi bi-check text-primary fs-5"></i>
+              <a class="dropdown-item cursor-pointer" (click)="departmentfliter='all'">
+                <span class="text-white">All</span>
               </a>
             </li>
-            
-            <!-- Dynamic Departments (kept the logic exactly as requested) -->
             <li *ngFor="let item of employess">
-              <a class="dropdown-item d-flex align-items-center justify-content-between cursor-pointer" (click)="departmentfliter=item.department">
-                <span>{{ item.department | lowercase }}</span>
-                <i [class.d-none]="departmentfliter !== item.department" class="bi bi-check text-primary fs-5"></i>
+              <a class="dropdown-item cursor-pointer text-capitalize" (click)="departmentfliter=item.department">
+                <span class="text-white">{{ item.department | lowercase }}</span>
               </a>
             </li>
           </ul>
-        </div>
+        </li>
       </div>
 
       <!-- Sorting Select -->
@@ -71,7 +66,7 @@
   </div>
 
   <!-- Employee Table Card -->
-  <div class="glass-panel rounded-4 overflow-hidden shadow-lg mb-5 border-0">
+  <div class="glass-panel rounded-4 overflow-hidden shadow-lg mb-5 border-0 table-card-wrapper">
     <div class="table-responsive">
       <table class="table align-middle mb-0 custom-directory-table">
         <thead>
@@ -86,9 +81,9 @@
         </thead>
         <tbody>
           <!-- Kept pipes and *ngFor directive bindings exactly identical to avoid logic breaks -->
-          <tr *ngFor="let item of employess | search : searchTerms | filterByDepartment : departmentfliter | sortSalary:'salary':sortDirection" 
+          <tr *ngFor="let item of employess | search : searchTerms | filterByDepartment : departmentfliter | sortSalary:'salary':sortDirection"
               class="directory-row">
-            
+
             <!-- ID -->
             <td class="px-4 text-secondary font-weight-semibold">
               #{{ item.id }}
@@ -98,10 +93,10 @@
             <td class="px-4">
               <div class="d-flex align-items-center gap-3">
                 <div class="avatar-container position-relative">
-                  <img [src]="item.image || 'https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/70.jpg'" 
-                       alt="{{ item.name }}" 
+                  <img [src]="item.image || 'https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/70.jpg'"
+                       alt="{{ item.name }}"
                        class="rounded-circle avatar-img shadow-sm"
-                       width="42" 
+                       width="42"
                        height="42"
                        onerror="this.src='https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/70.jpg'">
                   <span class="status-indicator-dot position-absolute bottom-0 end-0 rounded-circle border border-2 border-dark"
@@ -144,7 +139,7 @@
                 <i class="bi bi-arrow-right-short fs-5 transition-transform"></i>
               </button>
             </td>
-            
+
           </tr>
 
           <!-- Empty State -->
