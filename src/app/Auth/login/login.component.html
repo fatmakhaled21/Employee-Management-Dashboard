@@ -1,0 +1,96 @@
+<!-- Credentials Info Popup -->
+<div class="credentials-overlay" *ngIf="showCredentials" (click)="showCredentials = false">
+  <div class="credentials-popup" (click)="$event.stopPropagation()">
+    <div class="popup-icon">
+      <i class="bi bi-key-fill"></i>
+    </div>
+    <h3>Login Credentials</h3>
+    <p class="popup-subtitle">Use the following credentials to access the system</p>
+
+    <div class="credential-row">
+      <span class="credential-label"><i class="bi bi-envelope-fill"></i> Email</span>
+      <span class="credential-value">fatma111&#64;test.com</span>
+    </div>
+    <div class="credential-row">
+      <span class="credential-label"><i class="bi bi-lock-fill"></i> Password</span>
+      <span class="credential-value">123456789</span>
+    </div>
+
+    <button class="popup-btn" (click)="showCredentials = false">
+      <i class="bi bi-check-circle-fill"></i> Got it!
+    </button>
+  </div>
+</div>
+
+<div class="login-container">
+  <!-- Glowing Background Orbs -->
+  <div class="login-bg-glow">
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+  </div>
+
+  <!-- Login Card -->
+  <section class="login-card">
+    <div class="login-header text-center mb-4">
+      <div class="brand-logo mb-3">
+        <i class="bi bi-person-workspace"></i>
+      </div>
+      <h2 class="login-title">Welcome Back</h2>
+      <p class="login-subtitle">Sign in to manage your team and dashboard</p>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="handleLogin()">
+      <!-- Email Input -->
+      <div class="form-group mb-3">
+        <label for="email" class="form-label-custom">Email Address</label>
+        <div class="input-wrapper">
+          <i class="bi bi-envelope input-icon"></i>
+          <input class="form-control form-control-custom" type="email" id="email" formControlName="email" placeholder="name@company.com">
+        </div>
+        <div class="invalid-feedback-custom"
+          *ngIf="(loginForm.get('email')?.touched || loginForm.get('email')?.value.length > 0) && loginForm.get('email')?.errors">
+          <span *ngIf="loginForm.get('email')?.getError('required')">
+            <i class="bi bi-exclamation-circle-fill"></i> Email is required.
+          </span>
+          <span *ngIf="loginForm.get('email')?.getError('email')">
+            <i class="bi bi-exclamation-circle-fill"></i> Please enter a valid email address.
+          </span>
+        </div>
+      </div>
+
+      <!-- Password Input -->
+      <div class="form-group mb-4">
+        <label for="password" class="form-label-custom">Password</label>
+        <div class="input-wrapper">
+          <i class="bi bi-lock input-icon"></i>
+          <input class="form-control form-control-custom" type="password" id="password" formControlName="password" placeholder="••••••••">
+        </div>
+        <div class="invalid-feedback-custom"
+          *ngIf="(loginForm.get('password')?.touched || loginForm.get('password')?.value.length > 0) && loginForm.get('password')?.errors">
+          <span *ngIf="loginForm.get('password')?.getError('required')">
+            <i class="bi bi-exclamation-circle-fill"></i> Password is required.
+          </span>
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <button type="submit" class="btn-main btn-login w-100">
+        <i *ngIf="isLoading" class="fas fa-spin fa-spinner"></i>
+        <span>Login</span>
+      </button>
+
+      <!-- Global Error Message -->
+      <div class="alert-error-custom" *ngIf="errorMessages">
+        <i class="bi bi-exclamation-triangle-fill"></i>
+        <span>{{ errorMessages }}</span>
+      </div>
+    </form>
+
+    <!-- Card Footer -->
+    <div class="login-footer text-center mt-4">
+      <button type="button" class="btn-link-custom" (click)="showCredentials = true">
+        <i class="bi bi-info-circle-fill"></i> Need mock credentials?
+      </button>
+    </div>
+  </section>
+</div>

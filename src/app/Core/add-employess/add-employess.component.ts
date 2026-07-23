@@ -6,7 +6,7 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
-import { EmployeeService } from '../../Services/employee.service';
+import { EmployeeService } from '../../Shared/Services/employee.service';
 import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({

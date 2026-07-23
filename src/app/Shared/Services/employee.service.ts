@@ -9,8 +9,8 @@ export class EmployeeService {
 
   constructor(private HttpClient: HttpClient) { }
 
-  getAllEmployee(): Observable<any>{
-    return this.HttpClient.get(`https://6a4190281ff1d27becc1990f.mockapi.io/employees`)
+  getAllEmployee(page: number, limit: number): Observable<any>{
+    return this.HttpClient.get(`https://6a4190281ff1d27becc1990f.mockapi.io/employees?page=${page}&limit=${limit}`)
   }
   getEmployeeById(id:string): Observable<any>{
     return this.HttpClient.get(`https://6a4190281ff1d27becc1990f.mockapi.io/employees/${id}`)

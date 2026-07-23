@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
-import { EmployeeService } from '../../Services/employee.service';
-import { Employee } from '../../interface/employee';
+import { EmployeeService } from '../../Shared/Services/employee.service';
 import { NgIf, NgForOf, NgFor, UpperCasePipe, CurrencyPipe, DatePipe } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { Employee } from '../../Shared/interface/employee';
 
 @Component({
   selector: 'app-employess-details',
@@ -58,4 +58,6 @@ export class EmployessDetailsComponent implements OnInit {
       }
     })
   }
+
+  
 }
